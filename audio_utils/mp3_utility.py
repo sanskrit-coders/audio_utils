@@ -70,8 +70,8 @@ class Mp3Metadata(object):
       audiofile.save(file_path)
 
   def set_from_md_repo(self, mp3_path, ref_dir, id_maker=None):
-    from doc_curation.md import library
-    from doc_curation.md.file import MdFile
+    from md_curation import library
+    from md_curation.file import MdFile
     sub_path_to_reference = library.get_sub_path_to_reference_map(ref_dir=ref_dir)
     def id_maker_default(x, sub_path_to_reference):
       id = library.get_sub_path_id(sub_path=id)
