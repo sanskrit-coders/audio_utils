@@ -39,9 +39,14 @@ jobs:
     - name: Lint critical syntax and undefined names
       run: |
         ruff check --select E9,F63,F7,F82 audio_utils tests
-    - name: Build package
+    - name: Build package (manylinux_2_34)
+      uses: PyO3/maturin-action@v1
+      with:
+        command: build
+        args: --release --interpreter ${{ matrix.python-version }} --out dist
+        manylinux: 2_34
+    - name: Check and install built wheel
       run: |
-        docker run --rm -v "$PWD":/io -w /io quay.io/pypa/manylinux_2_34_x86_64 bash -lc '/opt/python/cp312-cp312/bin/pip install -q maturin && /opt/python/cp312-cp312/bin/maturin build --release --interpreter python3.12 --out dist'
         twine check dist/*
         python -m pip install dist/*.whl
     - name: Copy built extension into source tree for pytest
