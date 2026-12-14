@@ -74,7 +74,7 @@ class Mp3Metadata(object):
     from md_curation.file import MdFile
     sub_path_to_reference = library.get_sub_path_to_reference_map(ref_dir=ref_dir)
     def id_maker_default(x, sub_path_to_reference):
-      id = library.get_sub_path_id(sub_path=id)
+      id = library.get_sub_path_id(sub_path=x)
       return id
     if id_maker is None:
       id_maker = id_maker_default
@@ -124,7 +124,7 @@ class Mp3File(object):
     if load_tags_from_file:
       self.metadata.get_from_file(self.file_path)
     if ref_md_repo is not None:
-      self.metadata.set_from_md_repo(mp3_path=self.file_path, ref_dir=ref_dir)
+      self.metadata.set_from_md_repo(mp3_path=self.file_path, ref_dir=ref_md_repo)
 
 
   def __repr__(self):
