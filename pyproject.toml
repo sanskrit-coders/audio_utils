@@ -1,0 +1,41 @@
+[build-system]
+requires = ["maturin>=1.5,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "audio_utils"
+version = "0.1.0"
+description = "Miscellaneous audio processing scripts (Rust core, Python shell)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sanskrit programmers", email = "sanskrit-programmers@googlegroups.com" }]
+keywords = ["audio", "mp3", "curation"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Education",
+  "Topic :: Text Processing :: Linguistic",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "pydub",
+  "ffmpy",
+  "eyed3",
+  "mutagen",
+  "pyaudio",
+  "pynput",
+  "indic_transliteration",
+  "curation_utils",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+md = ["md_curation"]
+
+[tool.maturin]
+manifest-path = "python/Cargo.toml"
+python-source = "."
+module-name = "audio_utils._core"
+features = []

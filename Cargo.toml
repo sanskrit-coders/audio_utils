@@ -1,0 +1,25 @@
+[package]
+name = "audio_utils"
+version = "0.1.0"
+edition = "2021"
+authors = ["Sanskrit programmers <sanskrit-programmers@googlegroups.com>"]
+description = "Miscellaneous audio processing scripts (Rust core, Python shell)."
+homepage = "https://github.com/sanskrit-coders/audio_utils"
+repository = "https://github.com/sanskrit-coders/audio_utils"
+license = "MIT"
+readme = "README.md"
+keywords = ["audio", "mp3", "curation"]
+categories = ["multimedia::audio"]
+include = ["/src/**/*", "/Cargo.toml", "/README.md", "/LICENSE*"]
+
+[workspace]
+members = ["python"]
+
+[dependencies]
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+
+[profile.release]
+lto = true
